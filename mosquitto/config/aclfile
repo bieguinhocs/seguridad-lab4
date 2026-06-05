@@ -1,0 +1,9 @@
+# Reglas para sensor_cliente (solo publica en sensores/sala_servidores)
+user sensor_cliente
+topic write sensores/sala_servidores
+
+# Reglas para admin_cliente (acceso completo de lectura/escritura)
+user admin_cliente
+topic readwrite #
+topic readwrite sensores/sala_servidores
+topic readwrite admin/control/#

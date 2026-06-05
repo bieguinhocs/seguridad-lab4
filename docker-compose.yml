@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mosquitto_broker:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto_broker_lab11
+    ports:
+      - "1883:1883"
+      - "8883:8883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/certs:/mosquitto/certs
+    networks:
+      iot_net:
+        ipv4_address: 192.168.100.10
+
+  atacante_node:
+    build:
+      context: ./atacante
+    container_name: atacante_node_lab11
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./atacante/scripts:/scripts
+      - ./reporte:/reporte
+      - ./mosquitto/certs:/certs
+    tty: true
+    stdin_open: true
+    command: sleep infinity
+    networks:
+      iot_net:
+        ipv4_address: 192.168.100.20
+
+networks:
+  iot_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24
